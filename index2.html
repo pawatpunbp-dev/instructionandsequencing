@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เกมจัดโต๊ะวันเกิด</title>
+<meta name="claude:search" content="เกมภาษาอังกฤษ ม.3 ฝึกอ่านวิธีทำและเรียงลำดับเหตุการณ์แนวข้อสอบ O-NET 6 ด่าน 30 คะแนน เลือกทำด่านไหนก่อนก็ได้ แตะคำเพื่อดูคำอ่านและความหมาย จบเกมมีใบคะแนนให้แคปหน้าจอส่งครู ภาพโต๊ะวันเกิดสีสันสดใส English instructions and sequencing quiz game.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#2a1a3e;--mut:#6a5a7c;--red:#e8432e;--teal:#0a7f7a;--sun:#ffcf33;--ok:#14804a;--no:#c62f2f;--bg:#ffcf33;--head:Mitr,"Noto Sans Thai",Tahoma,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Sarabun,"Noto Sans Thai",Tahoma,sans-serif;overflow-x:clip;min-height:100vh;transition:background .3s}
+h1,h2,h3,button{font-family:var(--head)}
+h1,h2,h3,p{margin:0}
+button{color:inherit;cursor:pointer;border:0;font-size:16px;font-weight:500}
+button:focus-visible,.w:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.big{min-height:54px;padding:0 30px;border-radius:27px;background:var(--red);color:#fff;font-size:19px;box-shadow:0 5px 0 #a92615}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #a92615}
+.big:disabled{background:#d9d2de;color:#6a5a7c;box-shadow:none;cursor:default}
+.soft{min-height:46px;padding:0 18px;border-radius:23px;background:#fff;border:2px solid var(--ink)}
+
+/* หน้าแรก */
+#hero{display:block;margin-top:-1px;width:100%;height:clamp(250px,42vw,430px)}
+#home{background:var(--teal);color:#fff;min-height:100vh;padding-bottom:40px}
+#home .top{background:var(--bg);color:var(--ink);text-align:center;padding:22px 16px 0}
+#home h1{font-size:clamp(34px,7vw,52px);line-height:1.15;font-weight:600}
+#home .top p{font-size:18px;max-width:34em;margin:4px auto 0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding-top:28px}
+form{background:#fff;color:var(--ink);border-radius:22px;padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+form h2,form .f1,form .big{grid-column:1/-1}
+h2{font-size:24px;font-weight:600;line-height:1.3}
+label{display:block;font-weight:600;font-size:16px}
+input{width:100%;height:50px;border:2px solid #bfb3cc;border-radius:14px;padding:0 14px;font:18px Sarabun,sans-serif;color:var(--ink);background:#fff}
+#err{grid-column:1/-1;color:var(--no);font-weight:600;font-size:16px}
+.how{display:grid;gap:12px;align-content:start}
+.how p{font-size:17px}
+.sigs{display:grid;gap:10px;margin:0}
+.sigs div{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:baseline;border-bottom:1px solid #ffffff44;padding-bottom:8px}
+.sigs dt{font:600 18px var(--head);color:var(--sun)}.sigs dd{margin:0}
+
+/* แถบบน */
+#bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:3px solid var(--ink)}
+#bar .wrap{display:flex;align-items:center;gap:10px;height:60px}
+#toMenu{min-height:44px;padding:0 16px 0 12px;border-radius:22px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:8px;white-space:nowrap}
+#toMenu svg{width:20px;height:20px}
+#pts{font:600 18px var(--head);white-space:nowrap;margin-left:auto}
+#mute{width:44px;height:44px;border-radius:50%;background:#f1ecf5;display:grid;place-items:center;flex:none}
+#mute svg{width:22px;height:22px}
+/* เลือกด่าน */
+#menu{padding-top:22px;padding-bottom:40px}
+#menu h1{font-size:clamp(28px,6vw,42px);line-height:1.2;font-weight:600}
+#menu>p{font-size:18px}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 22px}
+.st{position:relative;display:grid;justify-items:center;align-content:start;gap:2px;padding:14px 8px 12px;border-radius:22px;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);line-height:1.3}
+.st:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.st svg{width:min(76%,130px);height:auto}
+.st strong{font-size:clamp(17px,4.4vw,21px);font-weight:600}
+.st span{font:600 16px Sarabun,sans-serif;background:#fff;border-radius:14px;padding:3px 12px;margin-top:5px}
+.st.fin span{background:var(--ink);color:#fff}
+@media(max-width:620px){#grid{grid-template-columns:1fr 1fr}}
+.subs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.subs button{min-height:46px;min-width:70px;padding:0 14px;border-radius:23px;background:#fff;border:2px solid var(--ink)}
+.subs button[aria-current=true]{background:var(--ink);color:#fff}
+@media(max-width:420px){.pick{padding:0 8px}}
+
+/* ด่าน */
+#play{padding-bottom:46vh}
+.sthead{display:flex;align-items:center;gap:14px;padding:18px 0 14px}
+.sthead svg{width:clamp(96px,22vw,150px);height:auto;flex:none}
+.sthead h2{font-size:clamp(25px,5vw,36px);line-height:1.2}
+.sthead p{font-size:17px;font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.two.one{grid-template-columns:minmax(0,1fr)}
+.card{background:#fff;border-radius:22px;padding:20px}
+.read h3{font-size:22px;font-weight:600;line-height:1.35;margin-bottom:6px}
+.read .txt{font-size:20px;line-height:1.85}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tools button{min-height:44px;padding:0 16px;border-radius:22px;background:#f1ecf5}
+.tools button[aria-pressed=true]{background:var(--ink);color:#fff}
+.w{cursor:pointer;border-radius:5px;padding:1px 0;text-decoration:underline dotted #a99bb8 1.5px;text-underline-offset:5px}
+.w:hover{background:#ffcf3366}
+.hl .sig{background:var(--sun);font-weight:700;padding:1px 5px}
+.w.on{background:var(--ink)!important;color:#fff}
+.ask{font:500 19px/1.45 var(--head);margin-bottom:4px}
+.sub{color:var(--mut);font-size:16px;margin-bottom:12px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:clamp(7px,2vw,10px);align-items:center;border:2px solid #ddd3e6;border-radius:16px;padding:9px 10px;background:#fff;cursor:pointer}
+.opt>b{width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:600 18px var(--head)}
+.opt>span{font-size:19px;line-height:1.5}
+.pick{min-width:74px;min-height:46px;border-radius:23px;background:var(--sun);padding:0 12px}
+.opt.sel{border-color:var(--ink);background:#fff7d9}.opt.sel .pick{background:var(--ink);color:#fff}
+.opt.plain{grid-template-columns:38px minmax(0,1fr);cursor:default}
+.good{border-color:var(--ok)!important;background:#e6f7ec!important}.good .pick{background:var(--ok)!important;color:#fff}
+.bad{border-color:var(--no)!important;background:#fdeaea!important}.bad .pick{background:var(--no)!important;color:#fff}
+.done .opt,.done .slot{cursor:default}.done .pick{cursor:default}.done .bank{position:static}.done .tile{opacity:1}
+.strip{display:flex;align-items:center;gap:clamp(2px,.9vw,6px);margin:0 0 14px}
+.strip i{flex:0 1 44px;height:44px;border-radius:14px;border:2px dashed #a99bb8;display:grid;place-items:center;font:600 18px var(--head);color:#8d7da0}
+.strip i.f{border:0;background:var(--ink);color:#fff}
+.strip em{font-style:normal;color:var(--mut)}
+.seq{font:600 clamp(16px,4.4vw,19px) var(--head)!important;white-space:nowrap}
+.gap{margin-top:16px}
+.act{margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.fb{margin-top:16px;border-radius:16px;padding:14px 16px;background:#f1ecf5}
+.fb strong{font:600 21px var(--head);display:block}
+
+/* จับคู่ */
+.bank{position:sticky;top:63px;z-index:3;background:var(--bg);padding:8px 0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.tile{position:relative}
+.tile .t{width:100%;background:#fff;border:3px solid #fff;border-radius:16px;padding:4px 2px 5px;display:grid;justify-items:center;font-size:17px;line-height:1.25}
+.tile svg{width:min(100%,82px);height:auto}
+.tile .t[aria-pressed=true]{border-color:var(--ink);background:var(--sun)}
+.tile.used{opacity:.38}
+.tile .q{position:absolute;top:-5px;right:-3px;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font:600 15px var(--head);border:2px solid #fff}
+.slot{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center;border:2px solid #ddd3e6;border-radius:16px;padding:8px;cursor:pointer}
+.slot button{min-height:46px;border-radius:12px;border:2px dashed #a99bb8;background:#fff;color:var(--mut)}
+.slot.f button{border:0;background:var(--ink);color:#fff;font-size:18px}
+.good button{background:var(--ok)!important;color:#fff!important;border:0!important}.bad button{background:var(--no)!important;color:#fff!important;border:0!important}
+.slot span{font-size:19px;line-height:1.45}
+@media(min-width:760px){#slots{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.bank{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.tile svg{width:46px}.tile .t{font-size:16px;border-radius:13px}}
+@media(max-width:820px){.two,.cols{grid-template-columns:minmax(0,1fr)}}
+
+/* ใบคะแนน */
+#end{padding:14px 16px 40px;background:var(--bg);min-height:100vh}
+.sheet{max-width:440px;margin:0 auto;background:#fff;border-radius:24px;overflow:hidden;border:3px solid var(--ink)}
+.sheet>svg{display:block;width:100%;height:auto}
+.sheet .in{padding:10px 18px 14px}
+.who{text-align:center;font:600 22px/1.3 var(--head);overflow-wrap:anywhere}
+.cls{text-align:center;color:var(--mut);font-size:16px}
+.score{text-align:center;font:600 60px/1.1 var(--head);color:var(--red)}
+.score small{font-size:26px;color:var(--ink)}
+.msg{text-align:center;font:500 18px var(--head);margin-bottom:6px}
+.row{display:grid;grid-template-columns:30px minmax(0,1fr) 72px 60px;gap:8px;align-items:center;font-size:16px;line-height:1.25;padding:3px 0}
+.row svg{width:30px;height:30px}
+.row div{height:10px;border-radius:5px;background:#ece5f1;overflow:hidden}.row div i{display:block;height:100%;background:var(--teal)}
+.row b{text-align:right}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;border-top:2px dashed #cbbfd6;margin-top:8px;padding-top:8px;font-size:15px}
+.rounds{border-top:2px dashed #cbbfd6;margin-top:8px;padding-top:8px;font-size:15px;font-weight:600}
+.rounds div{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.rounds span{border:2px solid #cbbfd6;border-radius:12px;padding:1px 9px;font-weight:400}
+.rounds .cur{border-color:var(--ink);background:var(--sun)}
+.rounds b{font:600 17px var(--head)}
+@media(max-height:700px){.sheet>svg{display:none}.score{font-size:46px}.row{padding:1px 0}.row svg{width:26px;height:26px}}
+.cap{max-width:440px;margin:14px auto 0;text-align:center;font:500 19px var(--head)}
+.cap+div{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:12px}
+
+/* แผ่นคำศัพท์ */
+#dict{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);color:#fff;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s}
+#dict.open{transform:none;visibility:visible}
+#dict>div{max-width:760px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 54px 54px;gap:10px;align-items:center}
+#dw{font:600 28px/1.2 var(--head);color:var(--sun)}#dr{font-size:18px}#dm{font:500 20px/1.4 var(--head)}
+#dict button{width:54px;height:54px;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-items:center;font-size:26px}
+#dict #dx{background:#ffffff26;color:#fff}
+#dict svg{width:26px;height:26px}
+.cf{position:fixed;top:-20px;width:11px;height:16px;border-radius:3px;z-index:8;pointer-events:none;animation:fall 2.2s ease-in forwards}
+@keyframes fall{to{transform:translateY(108vh) rotate(620deg)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.cf{display:none}}
+</style></head><body>
+
+<section id="home">
+  <div class="top"><h1>เกมจัดโต๊ะวันเกิด</h1><p>อ่านวิธีทำภาษาอังกฤษ เลือกด่านที่อยากทำก่อนได้เลย เก็บของขึ้นโต๊ะให้ครบ 6 ชิ้น</p></div>
+  <svg id="hero" viewBox="0 0 800 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="โต๊ะวันเกิด มีเค้ก แซนด์วิช บะหมี่ และดอกทานตะวัน"></svg>
+  <div class="wrap cols">
+    <form id="f" autocomplete="off" novalidate>
+      <h2>ใครเป็นคนเล่น</h2>
+      <label class="f1" for="name">ชื่อ-สกุล<input id="name" maxlength="50"></label>
+      <label for="room">ชั้น ม.3/<input id="room" inputmode="numeric" maxlength="3"></label>
+      <label for="no">เลขที่<input id="no" inputmode="numeric" maxlength="3"></label>
+      <p id="err" role="alert" hidden></p>
+      <button class="big" id="go">เริ่มเกม</button>
+      <button class="soft f1" id="resume" type="button" hidden>เล่นต่อจากที่ค้างไว้</button>
+    </form>
+    <div class="how">
+      <h2>รู้ไว้ก่อนเล่น</h2>
+      <p>แตะคำภาษาอังกฤษคำไหนก็ได้ เพื่อดูคำอ่าน ความหมาย และฟังเสียง</p>
+      <p>คำเหล่านี้บอกลำดับในเรื่อง</p>
+      <dl class="sigs" id="sigs"></dl>
+      <p id="warn"></p>
+    </div>
+  </div>
+</section>
+
+<section id="menu" class="wrap" hidden></section>
+
+<section id="game" hidden>
+  <div id="bar"><div class="wrap"><button id="toMenu" data-a="menu"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>เลือกด่าน</button><span id="pts" aria-live="polite"></span><button id="mute" aria-label="เปิดหรือปิดเสียงเอฟเฟกต์"></button></div></div>
+  <main id="play" class="wrap"></main>
+</section>
+
+<section id="end" hidden></section>
+
+<div id="dict" role="dialog" aria-label="ความหมายของคำ"><div><div><div id="dw" lang="en"></div><div id="dr"></div><div id="dm"></div></div><button id="ds" aria-label="ฟังเสียงคำนี้"></button><button id="dx" aria-label="ปิด">×</button></div></div>
+
+<script>
+{
+/* ========== ภาพวาด (viewBox 120x120) ========== */
+const ART={
+sandwich:`<ellipse cx="60" cy="103" rx="52" ry="9" fill="#2a1a3e" opacity=".16"/><ellipse cx="60" cy="96" rx="54" ry="12" fill="#fff"/><ellipse cx="60" cy="94" rx="42" ry="7" fill="#d9ecf5"/><path d="M12 72 60 90l48-18v11L60 101 12 83z" fill="#c9782f"/><path d="M12 72 60 54l48 18-48 18z" fill="#f7dba6"/><path d="M60 90l48-18v11L60 101z" fill="#a85e20"/><path d="M8 66l52 19 52-19-7 9-8 1-6 9-9-4-10 9-12-1-12 1-9-9-9 4-7-9-8-1z" fill="#ffc21f"/><path d="M14 58 60 76l46-18v8L60 84 14 66z" fill="#e8432e"/><path d="M60 76l46-18v8L60 84z" fill="#b92d1b"/><path d="M12 42 60 60l48-18v12L60 72 12 54z" fill="#d98a3d"/><path d="M60 60l48-18v12L60 72z" fill="#b06a26"/><path d="M14 38 54 22q6-2 12 0l40 16q5 3 0 6L66 60q-6 2-12 0L14 44q-5-3 0-6z" fill="#d98a3d"/><path d="M24 39 55 27q5-2 10 0l31 12q4 2 0 4L65 55q-5 2-10 0L24 43q-4-2 0-4z" fill="#fbe6b8"/><g fill="#eec98a"><ellipse cx="50" cy="38" rx="4" ry="2"/><ellipse cx="68" cy="35" rx="3" ry="1.500"/><ellipse cx="64" cy="46" rx="4" ry="2"/><ellipse cx="80" cy="42" rx="3" ry="1.500"/></g>`,
+tools:`<ellipse cx="60" cy="108" rx="34" ry="7" fill="#2a1a3e" opacity=".16"/><path d="M44 62 34 24" stroke="#c98242" stroke-width="7" stroke-linecap="round"/><ellipse cx="32" cy="20" rx="10" ry="14" transform="rotate(-14 32 20)" fill="#e09a55"/><path d="M61 62V26" stroke="#8b98a8" stroke-width="6" stroke-linecap="round"/><path d="M50 8v14q0 9 11 9t11-9V8M61 8v18" stroke="#8b98a8" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M76 62 86 32" stroke="#2a1a3e" stroke-width="7" stroke-linecap="round"/><rect x="77" y="6" width="26" height="30" rx="6" transform="rotate(17 90 21)" fill="#e8432e"/><path d="m86 13-3 15m10-13-3 14" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M28 56h64l-6 46q-1 6-7 6H41q-6 0-7-6z" fill="#19a59b"/><path d="M74 56h18l-6 46q-1 6-7 6H68z" fill="#0a7f7a"/><rect x="24" y="52" width="72" height="11" rx="5.500" fill="#7ddcd0"/><circle cx="52" cy="83" r="9" fill="#ffcf33"/>`,
+hands:`<ellipse cx="60" cy="110" rx="36" ry="6" fill="#2a1a3e" opacity=".16"/><rect x="36" y="48" width="48" height="62" rx="13" fill="#ff8fb3"/><path d="M68 48h3q13 0 13 13v36q0 13-13 13h-3z" fill="#e8628f"/><rect x="42" y="66" width="36" height="28" rx="7" fill="#fff"/><path d="M60 70c7 8 9 11 9 14a9 9 0 0 1-18 0c0-3 2-6 9-14z" fill="#35a7e8"/><rect x="49" y="36" width="22" height="14" rx="3" fill="#2a1a3e"/><path d="M60 37V22H38q-6 0-6 8" stroke="#2a1a3e" stroke-width="8" stroke-linecap="round" fill="none"/><g fill="#d5f1ff" stroke="#35a7e8" stroke-width="2.500"><circle cx="22" cy="50" r="11"/><circle cx="16" cy="76" r="7"/><circle cx="100" cy="40" r="13"/><circle cx="104" cy="70" r="8"/><circle cx="88" cy="18" r="6"/></g><path d="M94 36q2-4 6-4M17 46q2-3 5-3" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`,
+noodles:`<ellipse cx="60" cy="108" rx="40" ry="7" fill="#2a1a3e" opacity=".16"/><path d="M40 26q-7-7 0-13M58 22q-7-7 0-14" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/><path d="m70 54 34-46M80 56l34-40" stroke="#8a4b22" stroke-width="5" stroke-linecap="round"/><ellipse cx="60" cy="56" rx="50" ry="17" fill="#f7b32b"/><path d="M18 54q8-11 16 0t16 0 16 0 16 0 18-2M24 62q8-9 15 0t15 0 15 0 15 0" stroke="#ffe48a" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="45" cy="50" rx="19" ry="10" fill="#fff"/><ellipse cx="45" cy="48" rx="9" ry="6" fill="#ff9a1f"/><g fill="#3f9e2f"><circle cx="76" cy="50" r="4"/><circle cx="86" cy="57" r="3.500"/><circle cx="70" cy="61" r="3.500"/></g><path d="M8 56c4 11 26 17 52 17s48-6 52-17c0 26-15 44-32 48H40C23 100 8 82 8 56z" fill="#e8432e"/><path d="M88 69c13-3 22-8 24-13 0 26-15 44-32 48H66c14-6 21-19 22-35z" fill="#b92d1b"/><path d="M24 82q9 7 18 0t18 0 18 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+flower:`<ellipse cx="60" cy="112" rx="30" ry="6" fill="#2a1a3e" opacity=".16"/><path d="M60 88V46" stroke="#3f8f2c" stroke-width="7"/><path d="M60 76c-22 2-28-9-29-17 16-2 27 4 29 17zM61 82c18 1 26-8 27-17-16-1-25 5-27 17z" fill="#5cb531"/><g fill="#ffb300">${[0,30,60,90,120,150,180,210,240,270,300,330].map(a=>`<ellipse cx="60" cy="12" rx="7.500" ry="13" transform="rotate(${a} 60 36)"/>`).join('')}</g><circle cx="60" cy="36" r="17" fill="#7a4318"/><circle cx="57" cy="33" r="12" fill="#96571f"/><g fill="#4c280c"><circle cx="52" cy="36" r="2.200"/><circle cx="68" cy="36" r="2.200"/></g><path d="M54 42q6 5 12 0" stroke="#4c280c" stroke-width="2.500" fill="none" stroke-linecap="round"/><path d="M36 90h48l-5 18q-1 4-5 4H46q-4 0-5-4z" fill="#ef6c3a"/><path d="M70 90h14l-5 18q-1 4-5 4h-8z" fill="#c74d20"/><rect x="32" y="82" width="56" height="11" rx="4" fill="#ff8c5a"/>`,
+cake:`<ellipse cx="60" cy="109" rx="52" ry="8" fill="#2a1a3e" opacity=".16"/><ellipse cx="60" cy="102" rx="54" ry="10" fill="#fff"/><path d="M16 62h88v34q0 8-44 8t-44-8z" fill="#ffb3cb"/><path d="M84 62h20v34q0 5-22 7z" fill="#f088aa"/><path d="M16 80q44 12 88 0v8q-44 12-88 0z" fill="#fff"/><ellipse cx="60" cy="60" rx="44" ry="12" fill="#fff"/><path d="M16 60v10q5 9 11 0 5 13 12 3 6 13 13 2 7 14 14 1 7 11 13-1 7 11 13-2 6 7 12-3V60z" fill="#fff"/><g fill="#e8432e"><path d="M30 46c8-4 14 0 13 6-1 5-5 9-8 10-4-2-9-11-5-16zM76 46c8-4 14 0 13 6-1 5-5 9-8 10-4-2-9-11-5-16z"/></g><path d="m30 47 5-5 6 5zM76 47l5-5 6 5z" fill="#3f9e2f"/><g><rect x="55" y="28" width="9" height="32" rx="3" fill="#35a7e8"/><path d="m55 38 9-6M55 48l9-6M55 58l9-6" stroke="#fff" stroke-width="3"/><path d="M59.500 8c7 8 7 18 0 18s-7-10 0-18z" fill="#ff9a1f"/><path d="M59.500 16c3 4 3 8 0 8s-3-4 0-8z" fill="#fff2b0"/></g>`,
+/* คำกริยา */
+rinse:`<path d="M20 24h44q18 0 18 18v6H66v-4q0-4-4-4H20z" fill="#9aa8b8"/><rect x="34" y="10" width="26" height="8" rx="4" fill="#e8432e"/><rect x="43" y="16" width="8" height="10" fill="#6c7a8b"/><path d="M68 50h12v30H68z" fill="#6fd0f7"/><path d="M74 70c20-8 32 2 29 15-2 12-14 23-29 27-15-4-27-15-29-27-3-13 9-23 29-15z" fill="#e8432e"/><path d="m56 70 18 8 18-8-9-5-9 4-9-4z" fill="#3f9e2f"/><g fill="#ffd9a0"><circle cx="62" cy="88" r="2.500"/><circle cx="76" cy="92" r="2.500"/><circle cx="88" cy="86" r="2.500"/><circle cx="71" cy="102" r="2.500"/></g><path d="M34 72c5 7 6 14 0 14s-5-7 0-14zM112 62c5 7 6 14 0 14s-5-7 0-14z" fill="#35a7e8"/>`,
+chop:`<rect x="6" y="78" width="108" height="26" rx="8" fill="#d98a3d"/><rect x="6" y="78" width="108" height="10" rx="5" fill="#f0ac55"/><path d="M8 66q0-10 12-10h32v22H20Q8 78 8 66z" fill="#ff8a1f"/><g fill="#ff8a1f" stroke="#ffd09a" stroke-width="3"><circle cx="78" cy="70" r="9"/><circle cx="98" cy="71" r="8"/></g><path d="M52 16h14v62q-24-14-14-62z" fill="#cfd8e2"/><path d="M60 16h6v62q-6-4-6-62z" fill="#9aa8b8"/><path d="M54 16q0-12 14-12h32q8 0 8 7t-8 7H66z" fill="#2a1a3e"/>`,
+stir:`<path d="M74 60 98 8" stroke="#c98242" stroke-width="8" stroke-linecap="round"/><path d="M10 54h100c0 30-18 50-38 52H48C28 104 10 84 10 54z" fill="#35a7e8"/><path d="M90 54h20c0 30-18 50-38 52H60c20-8 30-26 30-52z" fill="#1b7fbd"/><ellipse cx="60" cy="54" rx="50" ry="14" fill="#fff3cf"/><path d="M36 54c0-8 44-9 46 0 1 7-32 8-32 2 0-4 14-4 16-1" stroke="#e0a53d" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M26 30c8-16 32-18 42-6m0 0 1-12m-1 12-12-1" stroke="#e8432e" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+heat:`<path d="M34 34q-7-7 0-14M52 32q-7-8 0-16M70 34q-7-7 0-14" stroke="#e8628f" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M8 46h84l-6 20q-2 6-9 6H23q-7 0-9-6z" fill="#46395a"/><path d="M74 46h18l-6 20q-2 6-9 6H64q9-8 10-26z" fill="#2a1a3e"/><rect x="88" y="46" width="30" height="9" rx="4.500" fill="#e8432e"/><path d="M50 76c17 13 20 34 0 36-20-2-17-23 0-36zM24 84c10 9 11 26-1 28-12-2-9-19 1-28zM77 84c10 9 11 26-1 28-12-2-9-19 1-28z" fill="#ff7a1a"/><path d="M50 92c7 7 7 18 0 19-8-1-7-12 0-19z" fill="#ffd84a"/>`,
+remove:`<path d="M22 60h76v40q0 8-8 8H30q-8 0-8-8z" fill="#7a5bd0"/><path d="M80 60h18v40q0 8-8 8H72q8-10 8-48z" fill="#5a3fae"/><path d="M22 60 8 48h36l14 12zM98 60l14-12H76L62 60z" fill="#a78cf0"/><circle cx="42" cy="34" r="17" fill="#d98a3d"/><g fill="#5b2f12"><circle cx="36" cy="30" r="3"/><circle cx="46" cy="27" r="3"/><circle cx="46" cy="39" r="3"/><circle cx="36" cy="41" r="2.500"/></g><path d="M82 48V14m0 0L68 28m14-14 14 14" stroke="#e8432e" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+add:`<rect x="2" y="66" width="116" height="10" rx="5" fill="#6c7a8b"/><path d="M16 62h88v34q0 12-12 12H28q-12 0-12-12z" fill="#19a59b"/><path d="M84 62h20v34q0 12-12 12H74q10-10 10-46z" fill="#0a7f7a"/><rect x="12" y="56" width="96" height="11" rx="5.500" fill="#7ddcd0"/><circle cx="44" cy="33" r="17" fill="#e8432e"/><path d="M44 20c-3-5-11-4-13-1 4 1 7 3 13 5 6-2 9-4 13-5-2-3-10-4-13 1z" fill="#3f9e2f"/><path d="M86 14v32M70 30h32" stroke="#ff7a1a" stroke-width="10" stroke-linecap="round"/>`,
+pour:`<g transform="rotate(38 42 34)"><path d="M18 8h46l5 46q0 6-6 6H22q-6 0-6-6z" fill="#8fd6f7"/><path d="M17 30h49l3 24q0 6-6 6H22q-6 0-6-6z" fill="#ff9a1f"/><path d="M18 18Q0 18 2 34t15 14" stroke="#4aa3d1" stroke-width="7" fill="none" stroke-linecap="round"/></g><path d="M76 46q10 4 10 24v22h-9V70q0-13-7-18z" fill="#ff9a1f"/><path d="M56 70h52l-6 38q-1 4-5 4H67q-4 0-5-4z" fill="#d5f1ff"/><path d="M59 88h46l-3 20q-1 4-5 4H67q-4 0-5-4z" fill="#ffb454"/>`,
+place:`<rect x="4" y="80" width="112" height="13" rx="5" fill="#d98a3d"/><path d="M16 93h12v20H16zM92 93h12v20H92z" fill="#b06a26"/><ellipse cx="60" cy="75" rx="42" ry="8" fill="#35a7e8"/><ellipse cx="60" cy="72" rx="42" ry="8" fill="#fff"/><path d="M40 70c0-18 8-24 20-24s20 6 20 24z" fill="#ffb3cb"/><circle cx="60" cy="43" r="6" fill="#e8432e"/><path d="M20 12v38m0 0L9 39m11 11 11-11M100 12v38m0 0L89 39m11 11 11-11" stroke="#7a5bd0" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+};
+const pic=(k,a='')=>`<svg viewBox="0 0 120 120" aria-hidden="true" ${a}>${ART[k]}</svg>`;
+const at=(k,x,y,s)=>pic(k,`x="${x}" y="${y}" width="${s}" height="${s}"`);
+const SPK='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9zM15 8v8a4.500 4.500 0 0 0 0-8zm0-4.500v2.200a6.600 6.600 0 0 1 0 12.600v2.200a8.700 8.700 0 0 0 0-17z"/></svg>';
+const OFF='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9z"/><path d="m15 9 6 6m0-6-6 6" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg>';
+const flags=(y,c)=>`<path d="M-10 ${y}Q400 ${y+90} 810 ${y}" stroke="#2a1a3e" stroke-width="4" fill="none"/>`+Array.from({length:15},(_,i)=>{const t=(i+.5)/15,x=-10+820*t,yy=y+180*t*(1-t);return`<path d="M${x-20} ${yy-2}h40l-20 42z" fill="${c[i%c.length]}"/>`}).join('');
+const table=(y,h)=>`<rect y="${y}" width="800" height="${h}" fill="#fff"/>`+Array.from({length:20},(_,i)=>`<rect x="${i*40}" y="${y}" width="20" height="${h}" fill="#e8432e" opacity=".8"/>`).join('')+[0,40,80].filter(d=>d<h).map(d=>`<rect y="${y+d}" width="800" height="20" fill="#e8432e" opacity=".5"/>`).join('');
+
+/* ========== เนื้อหาจากใบงานชุดที่ 2 ==========
+   order: เขียนประโยคเรียงตามลำดับที่ถูก เกมจะสลับให้เองทุกรอบ
+   mc: ตัวเลือกแรกคือข้อถูก เกมจะสลับตำแหน่งให้เองทุกรอบ */
+const BEAM={title:'',text:"Last Saturday, Beam wanted to surprise his mother on her birthday. In the morning, he went to the market and bought flour, eggs and strawberries. Before he started baking, he cleaned the kitchen because it was very messy. The cake was in the oven for forty minutes. While it was baking, he wrote a birthday card. When his mother came home in the evening, she found the cake and the card on the table. She was so happy that she cried."};
+const STAGES=[
+ {name:'แซนด์วิชชีส',art:'sandwich',bg:'#ffcf33',title:'How to Make a Cheese Sandwich',text:"First, put a slice of cheese on a piece of bread. Then, add some tomato slices. After that, cover it with another piece of bread. Finally, heat the sandwich in a pan for two minutes on each side.",
+  tasks:[{type:'order',steps:["Lay the cheese on the bread.","Put tomato on the cheese.","Place a second slice of bread on top.","Cook both sides in a pan."],tip:'ในเรื่องมี 4 ขั้นตอน ดูที่คำว่า First, Then, After that และ Finally แล้วหาประโยคที่ความหมายตรงกัน'}]},
+ {name:'คำศัพท์ในครัว',art:'tools',bg:'#7ddcd0',tasks:[{type:'match',pairs:[["rinse","wash quickly with water"],["chop","cut into small pieces"],["stir","mix with a spoon"],["heat","make hot"],["remove","take out"],["add","put in"],["pour","let a liquid go into a cup or bowl"],["place","put"]],tip:'ดูภาพของคำที่ยังไม่ตรง แล้วแตะคำในความหมายเพื่อทบทวนอีกครั้ง'}]},
+ {name:'ล้างมือให้สะอาด',art:'hands',bg:'#8fd6f7',title:'How to Wash Your Hands',text:"Wet your hands with clean water. Next, rub soap on your hands for at least 20 seconds. Don't forget the backs of your hands and between your fingers. Then, rinse your hands well. Finally, dry them with a clean towel.",
+  tasks:[{type:'seq',ask:'Which is the correct order?',steps:["Make your hands wet.","Clean your hands with soap, including between your fingers.","Wash the soap away with water.","Use a clean towel."],o:[[0,1,2,3],[0,1,3,2],[1,0,2,3],[0,2,1,3]],tip:'ใส่เลข 1 ถึง 4 กำกับแต่ละขั้นในเรื่องก่อน แล้วดูว่า Next, Then และ Finally ตามด้วยอะไร'}]},
+ {name:'บะหมี่ใส่ไข่',art:'noodles',bg:'#ff9d5c',title:'How to Make Instant Noodles with an Egg',text:"First, boil 400 ml of water in a small pot. When the water is boiling, put the noodles in and cook them for two minutes. Next, break an egg into the pot and stir gently. After that, add the seasoning and turn off the heat. Finally, pour the noodles into a bowl and eat them while they are hot.",
+  tasks:[{type:'order',steps:["Heat some water until it boils.","Cook the noodles in the hot water.","Crack an egg into the pot.","Mix in the flavour powder and switch off the stove.","Put everything into a bowl."],tip:'ประโยคให้เรียงใช้คำต่างจากในเรื่อง แต่ความหมายเดียวกัน ลองแตะคำที่ไม่แน่ใจ'}]},
+ {name:'ปลูกทานตะวัน',art:'flower',bg:'#b7e36a',title:'How to Plant Sunflower Seeds',text:"Before you plant the seeds, soak them in water overnight. Fill a small pot with soil and make a hole about 2 cm deep. Put one seed in the hole and cover it with soil. After you cover the seed, water it a little. Then, keep the pot in a sunny place.",
+  tasks:[{type:'order',steps:["Leave the seeds in water for one night.","Put soil into a pot and dig a small hole.","Place a seed in the hole and bury it.","Give the seed some water.","Put the pot where it can get sunlight."],tip:'ระวัง Before และ After ลำดับคำในประโยคอาจไม่ตรงกับลำดับที่ทำจริง'}]},
+ {name:'เค้กของ Beam',art:'cake',bg:'#ffb3cb',...BEAM,tasks:[
+  {type:'mc',ask:'Which happened first?',o:["Beam bought strawberries.","Beam wrote a card.","Beam cleaned the kitchen.","Beam put the cake in the oven."],tip:'เหตุการณ์ไหนเกิดในตอนเช้า และระวังคำว่า Before'},
+  {type:'mc',ask:'What did Beam do while the cake was in the oven?',o:["He made a card for his mother.","He tidied the kitchen.","He went to the market.","He waited for his mother at the door."],tip:'มองหาประโยคที่ขึ้นต้นด้วย While'},
+  {type:'mc',ask:"How did Beam's mother feel?",o:["Surprised and very pleased","Angry because the kitchen was messy","Sad because she cried","Tired after work"],tip:'อ่านประโยคสุดท้ายทั้งประโยค อย่าดูแค่คำเดียว'},
+  {type:'order',ask:'Write the events in the correct order.',steps:["Beam went shopping.","Beam tidied the kitchen.","Beam wrote a card.","Mom saw the cake."],tip:'ดูคำว่า Before, While และ When ว่าอะไรเกิดก่อน'}]}
+];
+const SIG=[['ต้น',"First / To begin with / Start by"],['กลาง',"Second / Next / Then / After that / When / While"],['จบ',"Finally / Lastly / In the end"]];
+
+/* ========== คลังคำ: คำ|คำอ่าน|ความหมาย ========== */
+const DICT=`a|อะ|หนึ่ง (ใช้นำหน้าคำนาม)
+about|อะเบาท์|ประมาณ
+add|แอด|เติม, ใส่เพิ่ม
+after|อาฟเทอะ|หลังจาก
+after that|อาฟเทอะ แดท|หลังจากนั้น
+an|แอน|หนึ่ง (ใช้นำหน้าคำนาม)
+and|แอนด์|และ
+angry|แองกรี|โกรธ
+another|อะนาเธอะ|อีกอันหนึ่ง
+are|อาร์|เป็น, อยู่, คือ
+at|แอท|ที่
+at least|แอท ลีสท์|อย่างน้อย
+away|อะเวย์|ออกไป
+backs|แบ็คส์|ด้านหลัง (backs of your hands = หลังมือ)
+baking|เบคิง|อบ (ขนม)
+beam|บีม|บีม (ชื่อคน)
+because|บิคอซ|เพราะว่า
+before|บิฟอร์|ก่อน, ก่อนที่
+between|บิทวีน|ระหว่าง
+birthday|เบิร์ธเดย์|วันเกิด
+birthday card|เบิร์ธเดย์ คาร์ด|การ์ดวันเกิด
+boil|บอยล์|ต้มให้เดือด
+boiling|บอยลิง|กำลังเดือด
+boils|บอยล์ซ|เดือด
+both|โบธ|ทั้งสอง
+bought|บอท|ซื้อ (อดีตของ buy)
+bowl|โบล|ชาม
+bread|เบรด|ขนมปัง
+break|เบรค|ทำให้แตก, ตอก (ไข่)
+bury|เบอรี|ฝัง, กลบ
+cake|เค้ก|เค้ก
+came|เคม|มา (อดีตของ come)
+can|แคน|สามารถ
+card|คาร์ด|การ์ด
+cheese|ชีส|ชีส, เนยแข็ง
+chop|ช็อพ|สับ, หั่น
+clean|คลีน|สะอาด, ทำความสะอาด
+cleaned|คลีนด์|ทำความสะอาด (อดีตของ clean)
+cm|เซนทิมีเทอะ|เซนติเมตร
+cook|คุก|ทำให้สุก, ทำอาหาร
+correct|คะเร็คท์|ถูกต้อง
+cover|คัฟเวอะ|ปิด, คลุม, กลบ
+crack|แครค|ตอก, ทำให้แตก
+cried|ครายด์|ร้องไห้ (อดีตของ cry)
+cup|คัพ|ถ้วย
+cut|คัท|ตัด, หั่น
+deep|ดีพ|ลึก
+did|ดิด|ทำ, ใช้ช่วยถามเรื่องในอดีต
+dig|ดิก|ขุด
+do|ดู|ทำ
+don't|โดนท์|อย่า, ไม่
+door|ดอร์|ประตู
+dry|ดราย|เช็ดให้แห้ง
+each|อีช|แต่ละ
+eat|อีท|กิน
+egg|เอ็ก|ไข่
+eggs|เอ็กซ์|ไข่ (หลายฟอง)
+events|อิเว็นท์ส|เหตุการณ์
+everything|เอฟวรีธิง|ทุกอย่าง
+feel|ฟีล|รู้สึก
+fill|ฟิล|เติมให้เต็ม
+finally|ไฟนัลลี|สุดท้าย
+fingers|ฟิงเกอะซ|นิ้วมือ
+first|เฟิร์สท์|อันดับแรก, ก่อนสิ่งอื่น
+flavour|เฟลเวอะ|รสชาติ (flavour powder = ผงปรุงรส)
+flour|ฟลาวเออะ|แป้ง
+for|ฟอร์|เป็นเวลา, สำหรับ
+forget|เฟอะเก็ท|ลืม
+forty|ฟอร์ที|สี่สิบ
+found|ฟาวนด์|พบ (อดีตของ find)
+gently|เจนท์ลี|เบา ๆ
+get|เก็ท|ได้รับ
+give|กิฟว์|ให้
+go|โก|ไป
+hands|แฮนด์ส|มือ (สองข้าง)
+happened|แฮพเพินด์|เกิดขึ้น
+happy|แฮพพี|มีความสุข
+he|ฮี|เขา (ผู้ชาย)
+heat|ฮีท|ทำให้ร้อน, ความร้อน
+her|เฮอร์|ของเธอ
+his|ฮิซ|ของเขา
+hole|โฮล|หลุม, รู
+home|โฮม|บ้าน
+hot|ฮอท|ร้อน
+how|ฮาว|อย่างไร
+how to|ฮาว ทู|วิธีทำ...
+in|อิน|ใน
+in the end|อิน ดิ เอ็นด์|ในที่สุด
+in the evening|อิน ดิ อีฟนิง|ในตอนเย็น
+in the morning|อิน เธอะ มอร์นิง|ในตอนเช้า
+including|อินคลูดิง|รวมทั้ง
+instant noodles|อินสเติ้นท์ นูเดิลส์|บะหมี่กึ่งสำเร็จรูป
+into|อินทู|เข้าไปใน
+is|อิส|เป็น, อยู่, คือ
+it|อิท|มัน
+keep|คีพ|เก็บไว้, วางไว้
+kitchen|คิทเช็น|ห้องครัว
+last saturday|ลาสท์ แซทเทอะเดย์|วันเสาร์ที่แล้ว
+lastly|ลาสท์ลี|ท้ายที่สุด
+lay|เลย์|วางลง
+leave|ลีฟว์|ทิ้งไว้, ปล่อยไว้
+let|เล็ท|ปล่อยให้
+liquid|ลิควิด|ของเหลว
+little|ลิทเทิล|เล็กน้อย
+made|เมด|ทำ (อดีตของ make)
+make|เมค|ทำ
+market|มาร์เก็ท|ตลาด
+messy|เม็สซี|รก, เลอะเทอะ
+minutes|มินิทส์|นาที
+mix|มิกซ์|ผสม, คนให้เข้ากัน
+mix in|มิกซ์ อิน|ผสมลงไป
+ml|มิลลิลีเทอะ|มิลลิลิตร
+mom|มัม|แม่
+mother|มาเธอะ|แม่
+next|เน็กซ์ท|ต่อไป, ถัดไป
+night|ไนท์|คืน, กลางคืน
+noodles|นูเดิลส์|เส้นบะหมี่, ก๋วยเตี๋ยว
+of|ออฟ|ของ, แห่ง
+on|ออน|บน
+on top|ออน ท็อพ|ด้านบน
+one|วัน|หนึ่ง
+or|ออร์|หรือ
+order|ออร์เดอะ|ลำดับ
+oven|อัฟเวิน|เตาอบ
+overnight|โอเวอะไนท์|ตลอดคืน, ข้ามคืน
+pan|แพน|กระทะ
+piece|พีซ|ชิ้น, แผ่น
+pieces|พีเซส|ชิ้น (หลายชิ้น)
+place|เพลส|วาง, สถานที่
+plant|แพลนท์|ปลูก
+pleased|พลีสด์|ดีใจ, พอใจ
+pot|พอท|หม้อ, กระถาง
+pour|พอร์|เท, ริน
+powder|พาวเดอะ|ผง
+put|พุท|ใส่, วาง
+put in|พุท อิน|ใส่ลงไป
+quickly|ควิกลี|อย่างรวดเร็ว
+remove|รีมูฟว์|เอาออก
+rice|ไรซ์|ข้าว
+rinse|รินส์|ล้างด้วยน้ำเปล่า
+rub|รับ|ถู
+sad|แซด|เศร้า
+sandwich|แซนด์วิช|แซนด์วิช
+saw|ซอ|เห็น (อดีตของ see)
+seasoning|ซีเซินนิง|เครื่องปรุงรส
+second|เซ็คเคินด์|ที่สอง
+seconds|เซ็คเคินด์ส|วินาที
+seed|ซีด|เมล็ด
+seeds|ซีดส์|เมล็ด (หลายเมล็ด)
+she|ชี|เธอ (ผู้หญิง)
+shopping|ช็อพพิง|ซื้อของ
+side|ไซด์|ด้าน, ข้าง
+sides|ไซด์ส|ด้าน (หลายด้าน)
+slice|สไลซ์|แผ่นบาง, ชิ้นบาง
+slices|สไลเซส|แผ่นบาง (หลายแผ่น)
+small|สมอล|เล็ก
+so|โซ|มาก, จน (so...that = มากจน)
+soak|โซค|แช่น้ำ
+soap|โซพ|สบู่
+soil|ซอยล์|ดิน
+some|ซัม|บ้าง, จำนวนหนึ่ง
+spoon|สปูน|ช้อน
+start by|สตาร์ท บาย|เริ่มด้วยการ...
+started|สตาร์ทิด|เริ่ม (อดีตของ start)
+stir|สเตอร์|คน (ใช้ช้อนคนให้เข้ากัน)
+stove|สโตฟว์|เตา
+strawberries|สตรอเบอรีส์|สตรอว์เบอร์รี (หลายลูก)
+sunflower|ซันฟลาวเออะ|ดอกทานตะวัน
+sunlight|ซันไลท์|แสงแดด
+sunny|ซันนี|ที่มีแดด
+surprise|เซอะไพรซ์|ทำให้ประหลาดใจ
+surprised|เซอะไพรซ์ด์|ประหลาดใจ
+switch off|สวิทช์ ออฟ|ปิด (สวิตช์, เตา)
+table|เทเบิล|โต๊ะ
+take out|เทค เอาท์|เอาออกมา
+that|แดท|ที่, ว่า (so...that = มากจน)
+the|เธอะ|(ใช้นำหน้าคำนามที่รู้กันแล้ว)
+them|เด็ม|พวกมัน
+then|เด็น|จากนั้น
+they|เดย์|พวกมัน, พวกเขา
+tidied|ไทดีด์|จัดให้เรียบร้อย (อดีตของ tidy)
+tired|ไทเออะด์|เหนื่อย
+to|ทู|ไปที่, เพื่อที่จะ
+to begin with|ทู บิกิน วิธ|เริ่มแรก
+tomato|ทะเมโท|มะเขือเทศ
+towel|ทาวเวิล|ผ้าเช็ดตัว, ผ้าเช็ดมือ
+turn off|เทิร์น ออฟ|ปิด (ไฟ, เตา)
+two|ทู|สอง
+until|อันทิล|จนกระทั่ง
+use|ยูซ|ใช้
+very|เวรี|มาก
+waited|เวททิด|รอ (อดีตของ wait)
+wanted|วอนทิด|ต้องการ, อยาก (อดีตของ want)
+was|วอส|เป็น, อยู่ (อดีตของ is)
+wash|วอช|ล้าง
+water|วอเทอะ|น้ำ, รดน้ำ
+well|เวล|ให้ดี, อย่างดี
+went|เว็นท์|ไป (อดีตของ go)
+wet|เว็ท|ทำให้เปียก, เปียก
+what|วอท|อะไร
+when|เว็น|เมื่อ, ตอนที่
+where|แวร์|ที่ซึ่ง, ที่ไหน
+which|วิช|อันไหน, ข้อไหน
+while|ไวล์|ในขณะที่
+with|วิธ|ด้วย, กับ
+work|เวิร์ค|งาน, การทำงาน
+write|ไรท์|เขียน
+wrote|โรท|เขียน (อดีตของ write)
+you|ยู|คุณ
+your|ยัวร์|ของคุณ`;
+const D={};DICT.split('\n').forEach(l=>{const[k,r,m]=l.split('|');D[k]=[r,m]});
+const PH=Object.keys(D).filter(k=>k.includes(' ')).sort((a,b)=>b.length-a.length);
+const RX=new RegExp(`\\b(?:${PH.join('|')})\\b|[A-Za-z]+(?:'[a-z]+)?`,'gi');
+const SIGW=new Set(['first','second','next','then','after that','finally','lastly','before','after','when','while','in the morning','in the evening','in the end']);
+const words=(t,sig)=>t.replace(RX,m=>{const k=m.toLowerCase().replace(/'s$/,'');return`<span class="w${sig&&SIGW.has(k)?' sig':''}" lang="en" role="button" tabindex="0" data-k="${k}">${m}</span>`});
+
+/* ========== ตัวช่วย ========== */
+const $=id=>document.getElementById(id);
+const LET='ABCDE',rnd=n=>Math.floor(Math.random()*n);
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const range=n=>Array.from({length:n},(_,i)=>i);
+const FLAT=STAGES.flatMap((s,si)=>s.tasks.map((t,ti)=>({s,si,t,ti})));
+const max=t=>t.type==='order'?t.steps.length:t.type==='match'?t.pairs.length:1;
+const TOTAL=FLAT.reduce((a,x)=>a+max(x.t),0);
+const KEY='onet-step-game-v1';
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let S=load(KEY),sel=null,held=null,quiet=load(KEY+'-quiet')||false;
+if(S&&(!Array.isArray(S.plan)||S.plan.length!==FLAT.length))S=null;
+
+/* สลับโจทย์: ประโยคที่ให้เรียงอยู่ตรงตำแหน่งจริงได้ไม่เกิน 1 ประโยค
+   ข้อถูกของข้อเลือกตอบไม่ซ้ำตำแหน่งกับข้อก่อนหน้า และกระจายอย่างน้อย 3 ตำแหน่ง */
+const scramble=(n,lim)=>{let a;do a=mix(range(n));while(a.filter((v,i)=>v===i).length>lim||a.every((v,i)=>v===n-1-i));return a};
+function makePlan(){
+  const q=FLAT.filter(x=>x.t.o).length;let p;
+  do p=range(q).map(()=>rnd(4));while(p.some((v,i)=>i&&v===p[i-1])||new Set(p).size<3);
+  let c=0;
+  return FLAT.map(({t})=>{
+    const r={};
+    if(t.steps)r.cards=scramble(t.steps.length,1);
+    if(t.pairs){r.words=mix(range(8));do r.means=mix(range(8));while(r.means.some((v,i)=>v===r.words[i]))}
+    if(t.o){const w=mix([1,2,3]);w.splice(p[c++],0,0);r.opts=w}
+    return r;
+  });
+}
+
+/* ========== เสียง ========== */
+let ac;
+const tone=(f,d=0,l=.14)=>{if(quiet)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+d;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+l);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+l)}catch(e){}};
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;const v=speechSynthesis.getVoices().find(v=>/^en[-_]US/.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}};
+const hush=()=>{try{speechSynthesis.cancel()}catch(e){}};
+const party=()=>{const c=['#e8432e','#ffcf33','#0a7f7a','#ff8fb3','#7a5bd0'];for(let i=0;i<36;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${rnd(100)}%;background:${c[i%5]};animation-delay:${rnd(600)}ms`;document.body.append(e);setTimeout(()=>e.remove(),3000)}};
+
+/* ========== หน้าจอ ========== */
+const show=id=>{['home','menu','game','end'].forEach(x=>$(x).hidden=x!==id);closeDict();hush();window.scrollTo(0,0)};
+const got=()=>S.done.reduce((a,v)=>a+(v||0),0);
+const isDone=i=>S.done[i]!=null;
+const doneN=()=>FLAT.filter((_,i)=>isDone(i)).length;
+const items=si=>range(FLAT.length).filter(i=>FLAT[i].si===si);
+const stagePts=si=>FLAT.reduce((a,x,i)=>x.si===si?[a[0]+(S.done[i]||0),a[1]+max(x.t)]:a,[0,0]);
+
+function home(){
+  show('home');document.body.style.setProperty('--bg','#ffcf33');
+  $('resume').hidden=!S||doneN()===FLAT.length;
+  if(S){$('name').value=S.name;$('room').value=S.room;$('no').value=S.no}
+}
+/* คะแนนทุกรอบของผู้เล่นแต่ละคน เก็บไว้ในเครื่องที่เล่น */
+const HIST=load(KEY+'-hist')||{};
+function record(){
+  const id=[S.name,S.room,S.no].join('|'),a=HIST[id]=HIST[id]||[],e={r:S.round,p:got(),n:doneN()},i=a.findIndex(x=>x.r===S.round);
+  if(i<0)a.push(e);else a[i]=e;
+  store(KEY+'-hist',HIST);return a;
+}
+function start(name,room,no){
+  /* รอบที่ยังไม่ส่งคำตอบเลยไม่นับเป็นรอบ */
+  const id=[name,room,no].join('|'),old=HIST[id],R=load(KEY+'-rounds')||{};
+  const round=(old?.length?old[old.length-1].r:R[id]||0)+1;
+  S={name,room,no,round,sec:0,idx:0,plan:makePlan(),done:[],sel:[]};
+  store(KEY,S);menu();
+}
+/* หน้าเลือกด่าน: ทำด่านไหนก่อนก็ได้ */
+function menu(){
+  document.body.style.setProperty('--bg','#ffcf33');show('menu');
+  const n=doneN(),all=n===FLAT.length;
+  $('menu').innerHTML=`<h1>${all?'ทำครบทุกด่านแล้ว':'เลือกด่านที่อยากทำ'}</h1><p>${all?`ได้ ${got()} จาก ${TOTAL} คะแนน กดดูใบคะแนนแล้วแคปส่งครูได้เลย`:`ทำด่านไหนก่อนก็ได้ ทำแล้ว ${n} จาก ${FLAT.length} ข้อ ได้ ${got()} คะแนน`}</p>
+  <div id="grid">${STAGES.map((s,si)=>{const I=items(si),d=I.filter(isDone).length,[a,b]=stagePts(si),fin=d===I.length;return`<button class="st${fin?' fin':''}" data-s="${si}" style="background:${s.bg}">${pic(s.art)}<strong>${s.name}</strong><span>${fin?`✓ ได้ ${a}/${b}`:d?`ทำแล้ว ${d} จาก ${I.length} ข้อ`:`${b} คะแนน`}</span></button>`}).join('')}</div>
+  ${n?`<button class="${all?'big':'soft'}" data-a="end">ดูใบคะแนน</button>`:''}`;
+}
+function bar(){
+  $('pts').textContent=`${got()} คะแนน`;
+  $('mute').innerHTML=quiet?OFF:SPK;
+}
+function play(i){
+  S.idx=i;store(KEY,S);
+  const {s,si,t}=FLAT[S.idx],n=s.tasks.length;
+  document.body.style.setProperty('--bg',s.bg);
+  show('game');bar();held=null;
+  sel=S.sel[S.idx]||(t.type==='match'?Array(8).fill(null):[]);
+  const read=s.text?`<section class="card read" id="read">${s.title?`<h3>${words(s.title)}</h3>`:''}<p class="txt">${words(s.text,1)}</p><div class="tools"><button data-a="hl" aria-pressed="false">ไฮไลต์คำบอกลำดับ</button><button data-a="listen">ฟังทั้งเรื่อง</button></div></section>`:'';
+  $('play').innerHTML=`<div class="sthead">${pic(s.art)}<div><p>ด่าน ${si+1} จาก ${STAGES.length}</p><h2>${s.name}</h2></div></div>
+   ${n>1?`<div class="subs" aria-label="เลือกข้อ">${items(si).map((k,j)=>`<button data-go="${k}" aria-current="${k===S.idx}">ข้อ ${j+1}${isDone(k)?' ✓':''}</button>`).join('')}</div>`:''}
+   <div class="two${s.text?'':' one'}">${read}<section id="task"></section></div>`;
+  draw();
+}
+/* ข้อที่ยังไม่ทำในด่านเดียวกัน */
+const nextIn=()=>{const I=items(FLAT[S.idx].si).filter(i=>!isDone(i));return I.find(i=>i>S.idx)??I[0]};
+function draw(){
+  const {t}=FLAT[S.idx],P=S.plan[S.idx],dn=S.done[S.idx]!=null;
+  const ask=t.ask?`<p class="ask">${words(t.ask)}</p>`:'';
+  const mark=ok=>dn?(ok?' good':' bad'):'';
+  let h='',ready=false;
+  if(t.type==='order'){
+    const n=t.steps.length;ready=sel.length===n;
+    h=`${ask||'<p class="ask">เรียงขั้นตอนให้ถูกต้อง</p>'}<p class="sub">กด “เลือก” ตามลำดับที่เกิดก่อนไปหลัง กดซ้ำเพื่อเอาออก</p>
+    <div class="strip" aria-label="ลำดับที่เลือก">${range(n).map(i=>sel[i]!=null?`<i class="f">${LET[P.cards.indexOf(sel[i])]}</i>`:`<i>${i+1}</i>`).join('<em>→</em>')}</div>
+    <ul>${P.cards.map((c,i)=>{const k=sel.indexOf(c);return`<li class="opt${k>=0?' sel':''}${k>=0?mark(k===c):''}" data-v="${c}"><b>${LET[i]}</b><span>${words(t.steps[c])}</span><button class="pick" aria-label="${k>=0?`ประโยค ${LET[i]} อยู่ลำดับที่ ${k+1}`:`เลือกประโยค ${LET[i]}`}">${k>=0?`ที่ ${k+1}${dn?(k===c?' ✓':' ✗'):''}`:'เลือก'}</button></li>`}).join('')}</ul>`;
+  }else if(t.type==='match'){
+    ready=sel.every(v=>v!=null);
+    h=`<div class="bank">${P.words.map(w=>{const k=t.pairs[w][0];return`<div class="tile${sel.includes(w)?' used':''}"><button class="t" data-w="${w}" aria-pressed="${held===w}">${pic(k)}<span lang="en">${k}</span></button><button class="q" data-k="${k}" aria-label="ดูความหมายของ ${k}">?</button></div>`}).join('')}</div>
+    <div class="card"><p class="ask">จับคู่คำกับความหมายที่ตรงกัน</p><p class="sub">กดภาพคำศัพท์ด้านบน แล้วกดช่องหน้าความหมาย กดปุ่ม ? เพื่อดูคำแปล</p>
+    <ul id="slots">${P.means.map((m,i)=>{const v=sel[i],ok=v===m;return`<li class="slot${v!=null?' f':''}${mark(ok)}" data-i="${i}"><button aria-label="ช่องของความหมาย ${t.pairs[m][1]}">${v!=null?t.pairs[v][0]+(dn?(ok?' ✓':' ✗'):''):'วางที่นี่'}</button><span>${words(t.pairs[m][1])}</span></li>`}).join('')}</ul>`;
+  }else{
+    ready=sel.length===1;
+    const list=t.steps?`<ul>${P.cards.map((c,i)=>`<li class="opt plain"><b>${LET[i]}</b><span>${words(t.steps[c])}</span></li>`).join('')}</ul><div class="gap"></div>`:'';
+    h=`${list}${ask}<p class="sub">กด “เลือก” คำตอบที่ถูกเพียงข้อเดียว</p><ul>${P.opts.map((o,i)=>{const on=sel[0]===o;return`<li class="opt${on?' sel'+mark(o===0):''}" data-v="${o}"><b>${i+1}</b><span${t.steps?' class="seq"':''}>${t.steps?t.o[o].map(c=>LET[P.cards.indexOf(c)]).join(' → '):words(t.o[o])}</span><button class="pick" aria-label="เลือกข้อ ${i+1}">${on?(dn?(o===0?'✓':'✗'):'เลือกแล้ว'):'เลือก'}</button></li>`}).join('')}</ul>`;
+  }
+  let foot;
+  if(dn){
+    const p=S.done[S.idx],m=max(t),full=p===m;
+    foot=`<div class="fb" role="status"><strong>${full?'ถูกทั้งหมด เก่งมาก':p?`ได้ ${p} จาก ${m} คะแนน`:'ข้อนี้ยังไม่ถูก'}</strong>${full?`รับไป ${p} คะแนน`:t.tip}</div><div class="act"><button class="big" data-a="next">${doneN()===FLAT.length?'ดูใบคะแนน':nextIn()!=null?'ทำข้อที่เหลือ':'เลือกด่านต่อไป'}</button></div>`;
+  }else foot=`<div class="act"><button class="big" data-a="check" ${ready?'':'disabled'}>ส่งคำตอบ</button></div>`;
+  const T=$('task');T.className=(t.type==='match'?'':'card')+(dn?' done':'');
+  T.innerHTML=h+foot+(t.type==='match'?'</div>':'');
+}
+function check(){
+  const {t}=FLAT[S.idx],P=S.plan[S.idx];
+  if(S.done[S.idx]!=null)return;
+  const p=t.type==='order'?sel.filter((c,i)=>c===i).length:t.type==='match'?sel.filter((v,i)=>v===P.means[i]).length:+(sel[0]===0);
+  S.done[S.idx]=p;S.sel[S.idx]=sel;store(KEY,S);record();held=null;
+  if(p===max(t)){[523,659,784,1047].forEach((f,i)=>tone(f,i*.1));party()}else if(p)[440,523].forEach((f,i)=>tone(f,i*.12));else tone(196,0,.3);
+  closeDict();draw();bar();
+  const g=document.querySelector(`[data-go="${S.idx}"]`);if(g&&!g.textContent.includes('✓'))g.textContent+=' ✓';
+  document.querySelector('.fb').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
+function end(){
+  const n=doneN(),all=n===FLAT.length;
+  if(all&&!S.at){S.at=Date.now();store(KEY,S)}
+  document.body.style.setProperty('--bg','#ffcf33');show('end');
+  const p=got(),r=p/TOTAL,rs=record(),d=new Date(all?S.at:Date.now());
+  $('end').innerHTML=`<div class="sheet"><svg viewBox="140 0 520 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="800" height="160" fill="#0a7f7a"/>${flags(-22,['#ffcf33','#ff8fb3','#fff','#e8432e'])}${table(128,32)}${STAGES.map((s,i)=>at(s.art,158+i*82,56,80)).join('')}</svg>
+  <div class="in"><p class="who" id="who"></p><p class="cls" id="cls"></p><p class="cls">คะแนนรอบที่ ${S.round}</p><p class="score">${p}<small> / ${TOTAL}</small></p><p class="msg">${!all?`ยังทำไม่ครบ ทำแล้ว ${n} จาก ${FLAT.length} ข้อ`:r===1?'สุดยอด เต็มทุกด่าน':r>=.8?'เยี่ยมมาก':r>=.6?'ทำได้ดี':r>=.4?'ฝึกอีกนิด จะดีขึ้นแน่นอน':'ลองอ่านเรื่องอีกครั้ง แล้วเล่นใหม่นะ'}</p>
+  ${STAGES.map((s,i)=>{const[a,b]=stagePts(i);return`<div class="row">${pic(s.art)}<span>${s.name}</span><div><i style="width:${a/b*100}%"></i></div><b>${items(i).some(isDone)?`${a}/${b}`:'ยังไม่ทำ'}</b></div>`}).join('')}
+  ${rs.length>1?`<div class="rounds">คะแนนทุกรอบ<div>${rs.map(x=>`<span${x.r===S.round?' class="cur"':''}>รอบ ${x.r} ได้ <b>${x.p}</b>${x.n<FLAT.length?` (ทำ ${x.n}/${FLAT.length} ข้อ)`:''}</span>`).join('')}</div></div>`:''}
+  <div class="meta"><span>ใช้เวลา ${Math.floor(S.sec/60)} นาที ${S.sec%60} วินาที</span><span>${d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})} ${d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})} น.</span></div></div></div>
+  <p class="cap">${all?'แคปหน้าจอนี้ส่งครูได้เลย':'ทำให้ครบก่อน แล้วค่อยแคปส่งครูนะ'}</p><div><button class="soft" data-a="menu">${all?'ดูด่านที่ทำแล้ว':'ทำต่อ'}</button><button class="soft" data-a="again">เล่นใหม่</button><button class="soft" data-a="home">เปลี่ยนผู้เล่น</button></div>`;
+  $('who').textContent=S.name;$('cls').textContent=`ชั้น ม.3/${S.room} เลขที่ ${S.no}`;
+  if(all&&r>=.6)party();
+}
+
+/* ========== แผ่นคำศัพท์ ========== */
+let lit=null;
+function openDict(k,label,el){
+  const d=D[k]||['',''];lit?.classList.remove('on');lit=el?.classList.contains('w')?el:null;lit?.classList.add('on');
+  $('dw').textContent=label;$('dr').textContent='อ่านว่า '+d[0];$('dm').textContent=d[1];
+  $('dict').classList.add('open');say(label);
+}
+function closeDict(){$('dict').classList.remove('open');lit?.classList.remove('on');lit=null}
+
+/* ========== การกด ========== */
+document.addEventListener('click',e=>{
+  const c=s=>e.target.closest(s);
+  if(c('#dict'))return;
+  const w=c('.w');if(w)return openDict(w.dataset.k,w.textContent,w);
+  const q=c('.q');if(q)return openDict(q.dataset.k,q.dataset.k,q);
+  closeDict();
+  const a=c('[data-a]')?.dataset.a;
+  if(a==='hl'){const on=$('read').classList.toggle('hl');c('[data-a]').setAttribute('aria-pressed',on);return}
+  if(a==='listen')return say(FLAT[S.idx].s.text);
+  if(a==='check')return check();
+  if(a==='next'){const k=nextIn();return doneN()===FLAT.length?end():k!=null?play(k):menu()}
+  if(a==='menu')return menu();
+  if(a==='end')return end();
+  const st=c('.st');if(st){const I=items(+st.dataset.s);return play(I.find(i=>!isDone(i))??I[0])}
+  const go=c('[data-go]');if(go)return play(+go.dataset.go);
+  if(a==='again')return start(S.name,S.room,S.no);
+  if(a==='home')return home();
+  if($('game').hidden||S.done[S.idx]!=null)return;
+  const {t}=FLAT[S.idx];
+  const o=c('.opt:not(.plain)');
+  if(o){const v=+o.dataset.v;if(t.type==='order')sel=sel.includes(v)?sel.filter(x=>x!==v):[...sel,v];else sel=[v];tone(660);refresh(`[data-v="${v}"] button`);return}
+  const tl=c('.t');
+  if(tl){const v=+tl.dataset.w;sel=sel.map(x=>x===v?null:x);held=held===v?null:v;tone(520);refresh(`[data-w="${v}"]`);return}
+  const sl=c('.slot');
+  if(sl){const i=+sl.dataset.i;if(held!=null){sel[i]=held;held=null;tone(660)}else if(sel[i]!=null)sel[i]=null;refresh(`[data-i="${i}"] button`)}
+});
+const refresh=f=>{S.sel[S.idx]=sel;store(KEY,S);draw();document.querySelector('#task '+f)?.focus({preventScroll:true})};
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')closeDict();
+  if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('w')){e.preventDefault();e.target.click()}
+});
+$('ds').onclick=()=>say($('dw').textContent);$('dx').onclick=closeDict;$('ds').innerHTML=SPK;
+$('mute').onclick=()=>{quiet=!quiet;store(KEY+'-quiet',quiet);bar()};
+$('f').onsubmit=e=>{
+  e.preventDefault();const v=['name','room','no'].map(i=>$(i).value.trim().replace(/\s+/g,' ')),miss=v.findIndex(x=>!x);
+  $('err').hidden=miss<0;
+  if(miss>=0){$('err').textContent=['กรอกชื่อ-สกุลก่อนนะ','กรอกชั้นก่อนนะ','กรอกเลขที่ก่อนนะ'][miss];$(['name','room','no'][miss]).focus();return}
+  start(...v);
+};
+$('resume').onclick=()=>menu();
+setInterval(()=>{if(S&&!$('game').hidden&&!document.hidden){S.sec++;if(S.sec%5===0)store(KEY,S)}},1000);
+
+/* ========== หน้าแรก ========== */
+$('hero').innerHTML=`<rect width="800" height="420" fill="#ffcf33"/><rect x="250" y="70" width="300" height="190" rx="14" fill="#fff"/><rect x="264" y="84" width="272" height="170" fill="#8fd6f7"/><circle cx="490" cy="124" r="24" fill="#fff2b0"/><path d="M264 214q60-46 130-14t142-18v72H264z" fill="#7cc84a"/><path d="M300 134q0-16 18-14 8-16 24-6 20-2 18 20z" fill="#fff"/><rect x="395" y="84" width="10" height="170" fill="#fff"/>${flags(4,['#e8432e','#0a7f7a','#ff8fb3','#fff','#7a5bd0'])}${table(318,102)}<rect y="318" width="800" height="8" fill="#2a1a3e" opacity=".14"/>${at('flower',146,150,190)}${at('tools',476,162,172)}${at('cake',292,142,216)}${at('sandwich',188,258,136)}${at('noodles',470,252,146)}${at('hands',36,212,124)}${at('hands',650,212,124)}`;
+$('sigs').innerHTML=SIG.map(([a,b])=>`<div><dt>${a}</dt><dd>${words(b)}</dd></div>`).join('');
+$('warn').innerHTML=`ระวัง ${words('Before')} กับ ${words('After')} เช่น “${words('Before you cook the rice, wash it.')}” ต้องล้างข้าวก่อน แม้คำว่า cook จะมาก่อนในประโยค`;
+home();
+/* ให้สคริปต์ทดสอบเรียกดูข้อมูลได้เฉพาะเมื่อเปิดด้วย #test */
+if(location.hash==='#test')window.T={FLAT,D,TOTAL,makePlan,RX,S:()=>S};
+}
+</script></body></html>
